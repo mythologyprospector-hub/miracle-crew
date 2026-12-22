@@ -11,6 +11,7 @@ This directory is the crew's shared operating memory: practical instructions, ve
 5. **Prefer official sources.** Link upstream documentation and record when it was checked.
 6. **Protect secrets.** Never commit passwords, API keys, access tokens, private keys, or sensitive personal information.
 7. **Keep instructions reproducible.** Commands should verify the working directory and prerequisites before changing anything.
+8. **Complete documentation intake.** When the steward requests material from the owner, preserve relevant reusable knowledge in the appropriate GitHub repository, verify the record, and report where it was stored. See [Documentation intake and institutional memory](../CONSTITUTION.md#9-documentation-intake-and-institutional-memory).
 
 ## Evidence status
 
