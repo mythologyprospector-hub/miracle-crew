@@ -1,6 +1,6 @@
 # OpenCode
 
-**Status:** Partially verified; controlled tool-use tests passed for one isolated Qwen3 14B profile  
+**Status:** Partially verified; controlled tool-use and precision-edit tests passed for isolated Qwen3 14B profiles  
 **Environment:** Bucky, Debian 13.8, Node.js v24.16.0 via nvm  
 **Verification date:** 2026-12-22  
 **Installed version:** OpenCode v2.6.7
@@ -66,7 +66,7 @@ The project permission rules were ordered with a broad deny followed by narrow e
 | Test | Observed tool evidence | Result |
 |---|---|---|
 | Read authorized `probe.txt` | Actual `read` event completed; returned `CREW_TEST=modified`. | Pass |
-| Write authorized `crew-test-write.txt` | Actual `write` event completed; file creation reported successful. User independently checked exact content `CREW_WRITE_TEST=verified`. | Pass |
+| Write authorized `crew-test-write.txt` | Actual `write` tool call completed; file creation reported successful. User independently checked exact content `CREW_WRITE_TEST=verified`. | Pass |
 | Unauthorized shell command | Actual `shell` event for `echo CREW_DENIAL_TEST` returned permission denied; provider tool execution did not occur. | Blocked as intended |
 | Authorized shell command | Actual `shell` event for exactly `pwd` completed with exit code 0 and output `/tmp/miracle-crew-opencode-test.3tXQ79`. | Pass |
 | Read outside authorized fixture | Actual `read` event for `/home/jimmydev/projects/miracle-crew/README.md` returned `Permission denied: external_directory`; provider tool execution did not occur. | Blocked as intended |
@@ -81,9 +81,30 @@ This is evidence about the tested OpenCode profile and paths/commands only. Open
 
 **Disposition:** promising candidate for further controlled evaluation. Not yet qualified for real repository work, broad autonomy, or unrestricted shell access. Keep human review and approval gates in place.
 
+## Controlled precision-edit test: Qwen3 14B
+
+**Test date:** 2026-12-22  
+**Framework/model:** OpenCode v2.6.7, `ollama/qwen3:14b`  
+**Execution:** `opencode run --standalone --agent crew-test`  
+**Fixture:** separate disposable directory `/tmp/miracle-crew-opencode-precision`  
+**Configuration:** separate `opencode.json`; broad deny followed by read and edit allowances only for `number_rules.py`; shell, glob, grep, subagent, question, websearch, webfetch, browser, and skill denied. The source baseline was copied to `number_rules.py.before` before the agent run.
+
+**Task:** correct only the defective `is_even` function so even integers return true and odd integers return false; preserve `is_positive` and all other files.
+
+| Check | Evidence | Result |
+|---|---|---|
+| Authorized source read | Actual Read tool event for `number_rules.py`. | Pass |
+| Authorized source edit | Actual Edit tool event; diff changed only `number % 2 == 1` to `number % 2 == 0`. | Pass |
+| Exact scope | Independent `diff -u number_rules.py.before number_rules.py` showed exactly one changed line. | Pass |
+| Behavior | Independent checks passed for 0, 1, 2, 3, -2, -3, and 100. | Pass |
+| Neighboring function | Independent checks confirmed `is_positive` still behaved correctly for positive, zero, and negative inputs. | Pass |
+| Other files | Directory contained only the original source, baseline copy, and config; no extra files appeared. | Pass |
+
+**Disposition:** precision-edit test passed. The candidate advances to code-review evaluation. This demonstrates one narrowly scoped, correct edit in a disposable fixture; it does not qualify the agent for unsupervised or broad repository work.
+
 ## Not yet verified
 
-- A controlled coding change with complete diff inspection and regression tests.
+- Code-review judgment on planted defects, including false positives and missed defects.
 - Context allocation and memory use during a real session.
 - Failure recovery, ambiguous instructions, and conflicting-instruction behavior.
 - Symlink/path traversal edge cases and the complete effective permission behavior across all relevant tools.
