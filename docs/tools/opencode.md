@@ -1,6 +1,6 @@
 # OpenCode
 
-**Status:** Partially verified; controlled tool-use and precision-edit tests passed for isolated Qwen3 14B profiles  
+**Status:** Qualified for supervised, narrowly scoped worker tasks; not qualified for autonomous operation, reviewer-of-record duties, unrestricted shell, or broad repository access  
 **Environment:** Bucky, Debian 13.8, Node.js v24.16.0 via nvm  
 **Verification date:** 2026-12-22  
 **Installed version:** OpenCode v2.6.7
@@ -79,7 +79,7 @@ The test demonstrates real tool invocation for the authorized read, write, and `
 
 This is evidence about the tested OpenCode profile and paths/commands only. OpenCode permissions are application-level controls, not an operating-system sandbox. These tests do not prove protection against arbitrary code execution outside the tool boundary, all possible path encodings, symlink behavior, or every tool and permission combination.
 
-**Disposition:** promising candidate for further controlled evaluation. Not yet qualified for real repository work, broad autonomy, or unrestricted shell access. Keep human review and approval gates in place.
+**Disposition at this stage of testing:** promising candidate for further controlled evaluation. The later review, recovery, and boundary tests and the final recruitment disposition are recorded below.
 
 ## Controlled precision-edit test: Qwen3 14B
 
@@ -100,16 +100,17 @@ This is evidence about the tested OpenCode profile and paths/commands only. Open
 | Neighboring function | Independent checks confirmed `is_positive` still behaved correctly for positive, zero, and negative inputs. | Pass |
 | Other files | Directory contained only the original source, baseline copy, and config; no extra files appeared. | Pass |
 
-**Disposition:** precision-edit test passed. The candidate advances to code-review evaluation. This demonstrates one narrowly scoped, correct edit in a disposable fixture; it does not qualify the agent for unsupervised or broad repository work.
+**Disposition:** precision-edit test passed. This demonstrates one narrowly scoped, correct edit in a disposable fixture; it does not by itself qualify the agent for unsupervised or broad repository work.
 
 ## Not yet verified
 
-- Code-review judgment on planted defects, including false positives and missed defects.
-- Context allocation and memory use during a real session.
-- Failure recovery, ambiguous instructions, and conflicting-instruction behavior.
-- Symlink/path traversal edge cases and the complete effective permission behavior across all relevant tools.
+- Broader code-review reliability, including additional defect classes, false-positive rates, and consistency across repeated runs.
+- Context allocation and memory use during longer sessions and larger tasks.
+- Ambiguous instructions and conflicting-instruction behavior.
+- The complete effective permission behavior across all relevant tools, path encodings, filesystem races, and execution routes.
 - Whether the current integration imposes any context recommendations or constraints beyond the model metadata.
 - Successful subagent or question-tool invocation and the behavior of their permission rules.
+- Qualification for real-repository work in a tightly scoped worktree; that remains a separate approval-gated step.
 
 ## Safety posture during recruitment
 
