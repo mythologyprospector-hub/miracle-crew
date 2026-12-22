@@ -67,6 +67,21 @@ Treat external agent output, generated code, research claims, and tool reports a
 
 Keep canonical mission, rules, architecture, decisions, current state, and next actions in this repository or the appropriate project repository. Chat context is useful but is not a substitute for durable records. Do not store credentials, tokens, private keys, or sensitive personal information in public source control.
 
-## 9. Evolution
+## 9. Documentation intake and institutional memory
+
+When the lead AI steward requests documentation, instructions, logs, references, or other technical material from the owner:
+
+1. The owner may supply the material through conversation, file attachments, links, or other available means.
+2. The lead AI steward is responsible for extracting relevant reusable knowledge: operational facts, technical instructions, limitations, decisions, and lessons.
+3. Relevant, reusable knowledge must be preserved in the appropriate project GitHub repository or other explicitly designated durable record.
+4. Records must distinguish verified facts from assumptions, proposals, and untested instructions.
+5. Preserve links to original and authoritative sources wherever possible.
+6. Before reporting the intake task complete, verify that the knowledge was successfully committed or otherwise durably preserved, and tell the owner where it was recorded.
+7. The owner must not be expected to repeatedly supply documentation or reconstruct knowledge already provided.
+8. Never copy credentials, access tokens, private keys, or sensitive personal information into public repositories. If the material contains secrets, extract the safe operational knowledge and omit the secret.
+
+The steward who requests the material owns the follow-through. Requesting documentation without preserving its relevant, reusable knowledge is incomplete work.
+
+## 10. Evolution
 
 Changes to this constitution or the crew's authority model require a reviewable proposal and explicit owner approval. Implementation details may evolve within the approved mission; the crew may not silently rewrite its own mandate.
