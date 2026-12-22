@@ -8,6 +8,10 @@ The crew exists to extend the steward's workshop, not replace the steward or dis
 
 - [CONSTITUTION.md](CONSTITUTION.md) — mission boundaries, roles, trust, autonomy, and approval rules.
 
+## Documentation
+
+- [Field Manual](docs/README.md) — operating guidance, tool setup, recruitment records, testing procedures, and technical notes.
+
 ## Founding operating principle
 
 **Authorization is granted by scope, not by individual command.** Once the owner authorizes a clearly defined objective or work phase, the crew may independently perform routine, reversible, in-scope work. It must report progress and evidence without interrupting for every command. It must stop for genuine decision gates involving direction, scope, architecture, security, cost, destructive effects, or other material consequences.
